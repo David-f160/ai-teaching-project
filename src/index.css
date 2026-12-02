@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom variables for dark/light mode */
+:root {
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #6366f1;
+  --primary-foreground: #ffffff;
+  --secondary: #8b5cf6;
+  --secondary-foreground: #ffffff;
+  --muted: #737373;
+  --muted-foreground: #a3a3a3;
+  --accent: #ec4899;
+  --destructive: #ef4444;
+  --border: #e5e5e5;
+  --input: #f3f4f6;
+  --ring: #6366f1;
+}
+
+.dark {
+  --background: #121212;
+  --foreground: #fafafa;
+  --card: #1e1e1e;
+  --card-foreground: #fafafa;
+  --popover: #1e1e1e;
+  --popover-foreground: #fafafa;
+  --primary: #a5f3fc;
+  --primary-foreground: #1e293b;
+  --secondary: #c4b5fd;
+  --secondary-foreground: #1e293b;
+  --muted: #52525b;
+  --muted-foreground: #a3a3a3;
+  --accent: #f472b6;
+  --destructive: #f87171;
+  --border: #3f3f46;
+  --input: #3f3f46;
+  --ring: #a5f3fc;
+}
