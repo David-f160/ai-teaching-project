@@ -2,43 +2,169 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom variables for dark/light mode */
+/* Theme tokens. The Theme AI (src/lib/theme.js) rewrites these CSS
+   variables live; every page uses the semantic .theme-* classes below
+   so the whole site restyles at once. Defaults = Classic Classroom. */
 :root {
-  --background: #ffffff;
-  --foreground: #1a1a1a;
-  --card: #ffffff;
-  --card-foreground: #1a1a1a;
-  --popover: #ffffff;
-  --popover-foreground: #1a1a1a;
-  --primary: #6366f1;
-  --primary-foreground: #ffffff;
-  --secondary: #8b5cf6;
-  --secondary-foreground: #ffffff;
-  --muted: #737373;
-  --muted-foreground: #a3a3a3;
-  --accent: #ec4899;
-  --destructive: #ef4444;
-  --border: #e5e5e5;
-  --input: #f3f4f6;
-  --ring: #6366f1;
+  --theme-bg: #eef2ff;
+  --theme-bg-alt: #ede9fe;
+  --theme-surface: #ffffff;
+  --theme-surface-alt: #eef2ff;
+  --theme-text: #1e1b4b;
+  --theme-muted: #4b5563;
+  --theme-primary: #4f46e5;
+  --theme-primary-text: #ffffff;
+  --theme-secondary: #7c3aed;
+  --theme-secondary-text: #ffffff;
+  --theme-accent: #6d28d9;
+  --theme-border: #c7d2fe;
+  --theme-radius: 16px;
+  --theme-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --theme-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  --theme-font-size: 16px;
+  --background: var(--theme-bg);
+  --foreground: var(--theme-text);
+  --card: var(--theme-surface);
+  --primary: var(--theme-primary);
+  --border: var(--theme-border);
 }
 
-.dark {
-  --background: #121212;
-  --foreground: #fafafa;
-  --card: #1e1e1e;
-  --card-foreground: #fafafa;
-  --popover: #1e1e1e;
-  --popover-foreground: #fafafa;
-  --primary: #a5f3fc;
-  --primary-foreground: #1e293b;
-  --secondary: #c4b5fd;
-  --secondary-foreground: #1e293b;
-  --muted: #52525b;
-  --muted-foreground: #a3a3a3;
-  --accent: #f472b6;
-  --destructive: #f87171;
-  --border: #3f3f46;
-  --input: #3f3f46;
-  --ring: #a5f3fc;
+html {
+  /* Paint the overscroll / below-footer area the gradient's end color
+     so there is no mismatched band under the footer. */
+  background: var(--theme-bg-alt);
+}
+html[data-theme-mode='dark'] { color-scheme: dark; }
+html[data-theme-mode='light'] { color-scheme: light; }
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--theme-bg), var(--theme-bg-alt));
+  color: var(--theme-text);
+  font-family: var(--theme-font);
+  font-size: var(--theme-font-size);
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+/* Semantic theme classes (after Tailwind utilities so theme wins for
+   color/radius/shadow while layout utilities still work). */
+.theme-page {
+  background: linear-gradient(180deg, var(--theme-bg), var(--theme-bg-alt));
+  color: var(--theme-text);
+}
+.theme-card {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+  border-radius: var(--theme-radius);
+  box-shadow: var(--theme-shadow);
+}
+.theme-surface { background: var(--theme-surface); color: var(--theme-text); }
+.theme-surface-alt { background: var(--theme-surface-alt); color: var(--theme-text); }
+.theme-text { color: var(--theme-text); }
+.theme-muted { color: var(--theme-muted); }
+.theme-accent-text { color: var(--theme-accent); }
+.theme-border { border-color: var(--theme-border); }
+.theme-radius { border-radius: var(--theme-radius); }
+
+.theme-btn-primary {
+  background: var(--theme-primary);
+  color: var(--theme-primary-text);
+  border-radius: var(--theme-radius);
+  transition: filter 0.15s ease, background 0.35s ease;
+}
+.theme-btn-primary:hover { filter: brightness(1.12); }
+.theme-btn-secondary {
+  background: var(--theme-secondary);
+  color: var(--theme-secondary-text);
+  border-radius: var(--theme-radius);
+  transition: filter 0.15s ease, background 0.35s ease;
+}
+.theme-btn-secondary:hover { filter: brightness(1.12); }
+.theme-btn-outline {
+  background: var(--theme-surface);
+  color: var(--theme-accent);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--theme-radius);
+  transition: background 0.15s ease;
+}
+.theme-btn-outline:hover { background: var(--theme-surface-alt); }
+.theme-chip {
+  background: var(--theme-surface-alt);
+  color: var(--theme-text);
+  border: 1px solid var(--theme-border);
+  border-radius: 999px;
+  transition: background 0.15s ease;
+}
+.theme-chip:hover { background: var(--theme-bg-alt); }
+.theme-nav-active { background: var(--theme-primary); color: var(--theme-primary-text); }
+.theme-nav-idle { color: var(--theme-accent); }
+.theme-nav-idle:hover { background: var(--theme-surface-alt); }
+.theme-progress-track { background: var(--theme-surface-alt); }
+.theme-progress-fill { background: var(--theme-primary); }
+.theme-bubble-user {
+  background: var(--theme-primary);
+  color: var(--theme-primary-text);
+  border-radius: var(--theme-radius);
+}
+.theme-bubble-bot {
+  background: var(--theme-surface-alt);
+  color: var(--theme-text);
+  border-radius: var(--theme-radius);
+}
+.theme-input {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border: 1px solid var(--theme-border);
+  border-radius: calc(var(--theme-radius) * 0.75);
+}
+.theme-input:focus { outline: 2px solid var(--theme-primary); outline-offset: 1px; }
+.theme-input::placeholder { color: var(--theme-muted); }
+
+/* Status banners stay recognizably warning/error/success in any theme,
+   but sit on theme surfaces so they never clash into unreadability. */
+.theme-banner-warn {
+  background: var(--theme-surface-alt); color: var(--theme-text);
+  border: 1px solid #d97706; border-radius: var(--theme-radius);
+}
+.theme-banner-error {
+  background: var(--theme-surface-alt); color: var(--theme-text);
+  border: 1px solid #dc2626; border-radius: var(--theme-radius);
+}
+.theme-banner-ok {
+  background: var(--theme-surface-alt); color: var(--theme-text);
+  border: 1px solid #16a34a; border-radius: var(--theme-radius);
+}
+.theme-danger-text { color: #dc2626; }
+html[data-theme-mode='dark'] .theme-danger-text { color: #fca5a5; }
+.theme-ok-text { color: #15803d; }
+html[data-theme-mode='dark'] .theme-ok-text { color: #86efac; }
+
+.theme-btn-danger {
+  background: #b91c1c; color: #ffffff;
+  border-radius: var(--theme-radius);
+  transition: filter 0.15s ease;
+}
+.theme-btn-danger:hover { filter: brightness(1.15); }
+
+/* Disabled primary buttons: keep the label readable instead of fading
+   the whole button to half opacity. */
+.theme-btn-primary:disabled, .theme-btn-secondary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+button:disabled { cursor: not-allowed; }
+
+/* Long model names / URLs wrap instead of overflowing small screens. */
+.theme-break { overflow-wrap: anywhere; word-break: break-word; }
+
+/* v1.5 accessibility / mobile */
+:focus-visible { outline: 2px solid var(--theme-primary); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+@media (max-width: 640px) {
+  /* iOS zooms the page when a focused field is under 16px. */
+  input, select, textarea { font-size: 16px; }
+  nav a { min-height: 40px; display: inline-flex; align-items: center; }
 }

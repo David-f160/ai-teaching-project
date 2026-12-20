@@ -1,0 +1,26 @@
+{
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "description": "Adaptive AI teacher website: learns how you learn and teaches that way. The website is the classroom, your API key is the engine.",
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "vite": "^5.4.11"
+  },
+  "name": "ai-teaching-project",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "standalone": "node scripts/make-standalone.mjs",
+    "test": "node --test 'test/*.test.js'"
+  },
+  "type": "module",
+  "version": "1.5.0"
+}
